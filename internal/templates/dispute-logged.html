@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+<body style="margin:0;padding:32px;background:#f5f5f5;font-family:Arial,sans-serif;">
+  <div style="max-width:520px;margin:0 auto;background:#fff;border-radius:12px;padding:40px;">
+    <p style="margin:0 0 24px;font-size:16px;color:#1a1a1a;">Hi {{.name}},</p>
+    <p style="margin:0 0 28px;font-size:15px;color:#444;line-height:24px;">Your dispute has been logged successfully.</p>
+    <div style="background:#f4f4f4;border-radius:8px;padding:24px;margin:0 auto 16px;">
+      <p style="margin:0 0 8px;font-size:14px;color:#666;">Dispute ID:</p>
+      <p style="margin:0 0 16px;font-size:20px;font-weight:700;color:#1a1a1a;">{{.ticket_id}}</p>
+      <p style="margin:0 0 8px;font-size:14px;color:#666;">Type:</p>
+      <p style="margin:0 0 16px;font-size:16px;color:#1a1a1a;">{{.type}}</p>
+      <p style="margin:0 0 8px;font-size:14px;color:#666;">Description:</p>
+      <p style="margin:0;font-size:16px;color:#1a1a1a;">{{.description}}</p>
+    </div>
+    <p style="margin:0 0 32px;font-size:14px;color:#666;">Our team is reviewing your dispute and will get back to you shortly.</p>
+    <hr style="border:none;border-top:1px solid #eee;margin:0 0 24px;">
+    <p style="margin:0;font-size:12px;color:#aaa;text-align:center;">&copy; {{.year}} Recova. All rights reserved.</p>
+  </div>
+</body>
+</html>
