@@ -1,0 +1,49 @@
+version: "2"
+sql:
+  - engine: "postgresql"
+    queries: "./internal/adapters/postgres/queries"
+    schema: "./internal/adapters/postgres/schema.sql"
+    gen:
+      go:
+        out: "./internal/adapters/postgres/store"
+        sql_package: "pgx/v5"
+        emit_json_tags: true
+        emit_prepared_queries: false
+        emit_interface: true
+        emit_empty_slices: true
+        overrides:
+          - db_type: "uuid"
+            nullable: true
+            go_type:
+              type: "string"
+              pointer: true
+          - db_type: "uuid"
+            nullable: false
+            go_type: "string"
+          - db_type: "timestamptz"
+            nullable: false
+            go_type: "time.Time"
+          - db_type: "timestamptz"
+            nullable: true
+            go_type:
+              type: "time.Time"
+              pointer: true
+          - db_type: "pg_catalog.numeric"
+            go_type: "int64"
+            nullable: false
+          - db_type: "numeric"
+            go_type: "int64"
+            nullable: false
+          - db_type: "jsonb"
+            go_type:
+              type: "[]byte"
+            nullable: false
+          - db_type: "jsonb"
+            nullable: true
+            go_type:
+              type: "[]byte"
+          - db_type: "text"
+            nullable: true
+            go_type:
+              type: "string"
+              pointer: true
