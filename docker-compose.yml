@@ -1,0 +1,46 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: recova
+      POSTGRES_PASSWORD: recova
+      POSTGRES_DB: recova
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U recova -d recova"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  api:
+    build: .
+    command: ["/api"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      RECOVA_DATABASE_URL: postgres://recova:recova@postgres:5432/recova?sslmode=disable
+      RECOVA_HTTP_PORT: "8080"
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+  worker:
+    build: .
+    command: ["/worker"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      RECOVA_DATABASE_URL: postgres://recova:recova@postgres:5432/recova?sslmode=disable
+    restart: unless-stopped
+
+volumes:
+  pgdata:
