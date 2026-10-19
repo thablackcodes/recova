@@ -1,0 +1,23 @@
+# Binaries
+/bin/
+/dist/
+*.exe
+*.test
+*.out
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Coverage
+coverage.*
+
+# Logs and temp files
+*.log
+tmp/
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
